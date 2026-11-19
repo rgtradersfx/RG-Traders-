@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RG Traders — RG Traders Supertrend | Premium TradingView Indicator</title>
+  <meta name="description" content="Trade Smarter with RG Traders Supertrend. Invite-only algorithmic trend & momentum indicator for TradingView across NSE, MCX, Crypto & Forex." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#080A0E',
+            bgSecondary: '#11151C',
+            bull: '#00D084',
+            bear: '#FF4545',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'marquee': 'marquee 28s linear infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #080A0E;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Trading Grid Background */
+    .bg-trading-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080A0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00D084;
+    }
+
+    /* Candle Animation */
+    @keyframes candleGrow {
+      0% { transform: scaleY(0.2); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+    .candle-bar {
+      transform-origin: bottom;
+      animation: candleGrow 0.6s ease-out forwards;
+    }
+
+    /* Center Razorpay Official Button Cleanly */
+    .razorpay-embed-wrapper form {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-bgPrimary text-white antialiased selection:bg-bull selection:text-black">
+
+  <!-- =========================================================
+       CONFIGURABLE SETTINGS
+       ========================================================= -->
+  <script>
+    const SITE_CONFIG = {
+      brandName: "RG Traders",
+      productName: "RG Traders Supertrend",
+      planPrice: "₹2,499",
+      planDuration: "1 Year (365 Days)",
+      videoFilePath: "assets/videos/rg-traders-supertrend-intro.mp4",
+      videoPosterPath: "",
+      supportEmail: "rgtradersfxofficial@gmail.com"
+    };
+  </script>
+
+  <!-- =========================================================
+       1. LIVE ANIMATED TRADING TICKER TAPE
+       ========================================================= -->
+  <div class="bg-[#05070A] border-b border-white/10 py-1.5 overflow-hidden relative z-50">
+    <div class="flex whitespace-nowrap animate-marquee font-mono text-xs">
+      <div class="flex items-center space-x-8 px-4">
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">NIFTY 50</span> <span class="text-white font-semibold">24,842.15</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+0.84% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">BANKNIFTY</span> <span class="text-white font-semibold">53,190.40</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+1.12% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">CRUDEOIL</span> <span class="text-white font-semibold">6,145.00</span> <span class="text-bear bg-bear/10 px-1.5 py-0.5 rounded">-0.45% ▼</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">GOLD MCX</span> <span class="text-white font-semibold">78,420.00</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+0.62% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">BTC/USDT</span> <span class="text-white font-semibold">94,210.50</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+2.35% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">XAU/USD</span> <span class="text-white font-semibold">2,718.80</span> <span class="text-bear bg-bear/10 px-1.5 py-0.5 rounded">-0.18% ▼</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">RELIANCE</span> <span class="text-white font-semibold">1,342.60</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+1.45% ▲</span></span>
+      </div>
+      <div class="flex items-center space-x-8 px-4" aria-hidden="true">
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">NIFTY 50</span> <span class="text-white font-semibold">24,842.15</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+0.84% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">BANKNIFTY</span> <span class="text-white font-semibold">53,190.40</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+1.12% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">CRUDEOIL</span> <span class="text-white font-semibold">6,145.00</span> <span class="text-bear bg-bear/10 px-1.5 py-0.5 rounded">-0.45% ▼</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">GOLD MCX</span> <span class="text-white font-semibold">78,420.00</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+0.62% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">BTC/USDT</span> <span class="text-white font-semibold">94,210.50</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+2.35% ▲</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">XAU/USD</span> <span class="text-white font-semibold">2,718.80</span> <span class="text-bear bg-bear/10 px-1.5 py-0.5 rounded">-0.18% ▼</span></span>
+        <span class="flex items-center gap-1.5"><span class="text-gray-400">RELIANCE</span> <span class="text-white font-semibold">1,342.60</span> <span class="text-bull bg-bull/10 px-1.5 py-0.5 rounded">+1.45% ▲</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY PREMIUM NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-bgPrimary/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-bull/20 to-bear/20 border border-white/15 flex items-center justify-center shadow-lg group-hover:border-bull/50 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17V9M5 9L3 11M5 9L7 11" stroke="#00D084" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 7V15M19 15L17 13M19 15L21 13" stroke="#FF4545" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 15L12 10L15 13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">RG <span class="text-bull">TRADERS</span></span>
+            <span class="block text-[10px] font-mono uppercase tracking-widest text-gray-400">Algorithmic Systems</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+          <a href="#video-demo" class="hover:text-bull transition">Video Demo</a>
+          <a href="#features" class="hover:text-bull transition">Features</a>
+          <a href="#signals" class="hover:text-bull transition">Signals</a>
+          <a href="#pricing" class="hover:text-bull transition">Pricing & Payment</a>
+          <a href="#faq" class="hover:text-bull transition">FAQ</a>
+        </nav>
+
+        <!-- Primary CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#complete-payment" class="bg-bull hover:bg-[#00b874] text-black font-bold text-sm px-5 py-2.5 rounded-xl transition transform hover:scale-105 shadow-[0_0_20px_rgba(0,208,132,0.3)] flex items-center gap-2">
+            <span>Get Access</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-bgSecondary border-b border-white/10 px-4 pt-3 pb-5 space-y-3">
+      <a href="#video-demo" class="mobile-nav-link block py-2 text-gray-300 hover:text-bull font-medium">Video Demo</a>
+      <a href="#features" class="mobile-nav-link block py-2 text-gray-300 hover:text-bull font-medium">Features</a>
+      <a href="#signals" class="mobile-nav-link block py-2 text-gray-300 hover:text-bull font-medium">Buy & Sell Signals</a>
+      <a href="#pricing" class="mobile-nav-link block py-2 text-gray-300 hover:text-bull font-medium">Pricing & Payment</a>
+      <a href="#faq" class="mobile-nav-link block py-2 text-gray-300 hover:text-bull font-medium">FAQ</a>
+      <a href="#complete-payment" class="mobile-nav-link block w-full bg-bull text-black font-bold py-3 rounded-xl text-center mt-2">
+        Get Access — ₹2,499 / Year
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. HERO SECTION + LIVE ANIMATED TRADING CHART TERMINAL
+       ========================================================= -->
+  <section id="home" class="relative bg-trading-grid pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden border-b border-white/10">
+    <div class="absolute top-10 left-1/4 w-96 h-96 bg-bull/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-bear/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bgSecondary border border-white/10 text-xs font-mono text-gray-300">
+            <span class="w-2 h-2 rounded-full bg-bull animate-ping"></span>
+            <span>TRADINGVIEW INVITE-ONLY SCRIPT • NON-REPAINTING</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+            Trade Smarter with <span class="text-transparent bg-clip-text bg-gradient-to-r from-bull via-emerald-300 to-white">RG Traders Supertrend</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Eliminate emotional guesswork and sideways market noise. Engineered with adaptive volatility bands and multi-timeframe trend confirmation for Indian (NSE/MCX) and Global (Crypto/Forex) traders.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#complete-payment" class="w-full sm:w-auto bg-bull hover:bg-[#00b874] text-black font-extrabold text-base px-8 py-4 rounded-xl transition transform hover:-translate-y-0.5 shadow-[0_0_30px_rgba(0,208,132,0.35)] flex items-center justify-center gap-2">
+              <span>Get Access — ₹2,499 / Year</span>
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </a>
+            <a href="#video-demo" class="w-full sm:w-auto bg-bgSecondary hover:bg-white/10 border border-white/15 text-white font-semibold text-base px-7 py-4 rounded-xl transition flex items-center justify-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-bull"></i>
+              <span>Watch 4-Min Demo</span>
+            </a>
+          </div>
+
+          <!-- Supported Markets Strip -->
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-mono text-gray-400">
+            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-bull"></i> NIFTY & BANKNIFTY</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-bull"></i> MCX CRUDE & GOLD</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-bull"></i> CRYPTO & FOREX</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Live Chart Visualizer -->
+        <div class="lg:col-span-6">
+          <div class="bg-bgSecondary border border-white/15 rounded-2xl shadow-2xl overflow-hidden animate-float">
+            <!-- Terminal Top Bar -->
+            <div class="bg-[#0B0E14] px-4 py-3 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-bear"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                <span class="w-3 h-3 rounded-full bg-bull"></span>
+                <span class="ml-2 font-mono text-xs text-gray-300 font-semibold">BANKNIFTY • 5M • RG SUPERTREND v4.2</span>
+              </div>
+              <div id="live-signal-badge" class="px-2.5 py-1 rounded bg-bull/15 border border-bull/40 text-bull font-mono text-xs font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-bull animate-ping"></span>
+                <span id="live-signal-text">ACTIVE BUY TREND</span>
+              </div>
+            </div>
+
+            <!-- Live Animated Candlestick Chart Area -->
+            <div class="p-5 relative bg-[#090C10]">
+              <div class="flex justify-between items-center mb-3 font-mono text-xs">
+                <div class="text-gray-400">ATR Multiplier: <span class="text-white">2.4</span> | Filter: <span class="text-bull">ON</span></div>
+                <div id="live-price-readout" class="text-bull font-bold">53,190.40 (+1.12%)</div>
+              </div>
+
+              <!-- SVG Animated Chart -->
+              <svg id="hero-trading-svg" viewBox="0 0 540 260" class="w-full h-60 overflow-visible">
+                <!-- Horizontal Grid Lines -->
+                <line x1="0" y1="45" x2="540" y2="45" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="105" x2="540" y2="105" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="165" x2="540" y2="165" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="225" x2="540" y2="225" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+
+                <!-- Bearish Supertrend Line (Left Half) -->
+                <path d="M 20 55 L 70 65 L 120 82 L 170 98 L 210 112" fill="none" stroke="#FF4545" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 20 55 L 70 65 L 120 82 L 170 98 L 210 112 L 210 140 L 20 85 Z" fill="rgba(255, 69, 69, 0.08)"/>
+
+                <!-- Bullish Supertrend Line (Right Half) -->
+                <path id="bull-trend-line" d="M 225 188 L 280 172 L 340 148 L 400 120 L 460 95 L 515 74" fill="none" stroke="#00D084" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M 225 188 L 280 172 L 340 148 L 400 120 L 460 95 L 515 74 L 515 45 L 225 150 Z" fill="rgba(0, 208, 132, 0.10)"/>
+
+                <!-- Candlesticks Container -->
+                <g id="candlesticks-group"></g>
+
+                <!-- SELL Signal Badge on Chart -->
+                <g transform="translate(42, 32)">
+                  <rect x="0" y="0" width="46" height="20" rx="4" fill="#FF4545"/>
+                  <text x="23" y="13" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10" font-weight="bold">SELL</text>
+                </g>
+
+                <!-- BUY Signal Badge on Chart -->
+                <g transform="translate(206, 196)">
+                  <rect x="0" y="0" width="44" height="20" rx="4" fill="#00D084"/>
+                  <text x="22" y="13" text-anchor="middle" fill="#080A0E" font-family="JetBrains Mono" font-size="10" font-weight="bold">BUY</text>
+                </g>
+
+                <!-- Live Pulsing Price Dot -->
+                <circle id="live-pulse-ring" cx="515" cy="52" r="9" fill="#00D084" opacity="0.3">
+                  <animate attributeName="r" values="5;14;5" dur="1.8s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="0.6;0;0.6" dur="1.8s" repeatCount="indefinite"/>
+                </circle>
+                <circle id="live-price-dot" cx="515" cy="52" r="4.5" fill="#00D084" stroke="#080A0E" stroke-width="1.5"/>
+              </svg>
+
+              <!-- Bottom Terminal Metrics -->
+              <div class="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-white/10 font-mono text-xs">
+                <div class="bg-bgPrimary p-2.5 rounded-lg border border-white/5">
+                  <span class="text-gray-400 block text-[10px]">TREND BIAS</span>
+                  <span id="metric-bias" class="text-bull font-bold">STRONG BULLISH</span>
+                </div>
+                <div class="bg-bgPrimary p-2.5 rounded-lg border border-white/5">
+                  <span class="text-gray-400 block text-[10px]">CHOP FILTER</span>
+                  <span class="text-white font-bold">ACTIVE (SAFE)</span>
+                </div>
+                <div class="bg-bgPrimary p-2.5 rounded-lg border border-white/5">
+                  <span class="text-gray-400 block text-[10px]">REPAINTING</span>
+                  <span class="text-bull font-bold">0% (CONFIRMED)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CONFIGURABLE INTRODUCTION VIDEO SECTION
+       ========================================================= -->
+  <section id="video-demo" class="py-16 sm:py-24 bg-bgSecondary border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-bull bg-bull/10 px-3 py-1 rounded-full">Product Walkthrough • Hindi + English (3–5 Mins)</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">See RG Traders Supertrend in Live Market Action</h2>
+        <p class="text-gray-400 text-sm sm:text-base">
+          Watch how our adaptive Supertrend filters sideways consolidation and catches high-momentum trend reversals cleanly on TradingView.
+        </p>
+      </div>
+
+      <!-- Responsive HTML5 Video Player Container -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-bgPrimary shadow-2xl">
+        <div class="aspect-video w-full bg-[#06080B] relative flex items-center justify-center">
+          <video 
+            id="promo-video-player"
+            class="w-full h-full object-contain"
+            controls
+            playsinline
+            preload="metadata">
+          </video>
+
+          <!-- Clean Placeholder Overlay shown until MP4 video file is uploaded -->
+          <div id="video-placeholder-overlay" class="absolute inset-0 bg-gradient-to-br from-[#0B0F17] via-[#080A0E] to-[#111827] flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-bull/15 border border-bull/40 flex items-center justify-center mb-4 animate-pulse">
+              <i data-lucide="play" class="w-8 h-8 text-bull fill-bull ml-1"></i>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-bold text-white mb-2">Official Indicator Walkthrough Video (3–5 Mins)</h3>
+            <p class="text-xs sm:text-sm text-gray-400 max-w-md mb-4">
+              Language: <span class="text-white font-medium">Hindi + English</span> • Format: <span class="text-white font-mono">MP4 HD</span>
+            </p>
+            <div class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-gray-300">
+              Video Asset Path: <span id="display-video-path" class="text-bull">assets/videos/rg-traders-supertrend-intro.mp4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="#complete-payment" class="bg-bull hover:bg-[#00b874] text-black font-bold px-8 py-3.5 rounded-xl transition inline-flex items-center gap-2">
+          <span>Get Instant Access — ₹2,499 / Year</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CORE FEATURES SECTION
+       ========================================================= -->
+  <section id="features" class="py-16 sm:py-24 bg-bgPrimary border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-bull">Engineered For Precision</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Why Serious Traders Switch to RG Traders Supertrend</h2>
+        <p class="text-gray-400">Built specifically to solve false breakouts and late entries found in standard free indicators.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-bgSecondary border border-white/10 hover:border-bull/40 rounded-2xl p-6 transition group">
+          <div class="w-12 h-12 rounded-xl bg-bull/10 text-bull flex items-center justify-center mb-5 group-hover:scale-110 transition">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">100% Non-Repainting Signals</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Once a candle closes and prints a BUY or SELL label, it never disappears or shifts retroactively. Backtest with complete confidence.
+          </p>
+        </div>
+
+        <div class="bg-bgSecondary border border-white/10 hover:border-bull/40 rounded-2xl p-6 transition group">
+          <div class="w-12 h-12 rounded-xl bg-bull/10 text-bull flex items-center justify-center mb-5 group-hover:scale-110 transition">
+            <i data-lucide="sliders" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Sideways Chop Filter</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Built-in volatility compression detection suppresses weak signals during flat, range-bound market hours so you protect your capital.
+          </p>
+        </div>
+
+        <div class="bg-bgSecondary border border-white/10 hover:border-bull/40 rounded-2xl p-6 transition group">
+          <div class="w-12 h-12 rounded-xl bg-bull/10 text-bull flex items-center justify-center mb-5 group-hover:scale-110 transition">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Dynamic Trailing Stop-Loss</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            The adaptive Supertrend line acts as an institutional trailing stop-loss band, helping you ride big trend days without exiting early.
+          </p>
+        </div>
+
+        <div class="bg-bgSecondary border border-white/10 hover:border-bull/40 rounded-2xl p-6 transition group">
+          <div class="w-12 h-12 rounded-xl bg-bull/10 text-bull flex items-center justify-center mb-5 group-hover:scale-110 transition">
+            <i data-lucide="bell-ring" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Instant TradingView Alerts</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Set mobile push notifications, desktop popups, or webhook alerts on any timeframe (1m, 3m, 5m, 15m, 1H, Daily) in two clicks.
+          </p>
+        </div>
+
+        <div class="bg-bgSecondary border border-white/10 hover:border-bull/40 rounded-2xl p-6 transition group">
+          <div class="w-12 h-12 rounded-xl bg-bull/10 text-bull flex items-center justify-center mb-5 group-hover:scale-110 transition">
+            <i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">All Markets Supported</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Works seamlessly on NIFTY, BANKNIFTY, FINNIFTY, Indian Stocks, MCX Commodities, Forex pairs, Gold, and Crypto on free TradingView accounts.
+          </p>
+        </div>
+
+        <div class="bg-bgSecondary border border-white/10 hover:border-bull/40 rounded-2xl p-6 transition group">
+          <div class="w-12 h-12 rounded-xl bg-bull/10 text-bull flex items-center justify-center mb-5 group-hover:scale-110 transition">
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Complete Setup & Rules Guide</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Includes recommended timeframe presets for intraday scalping and positional swing trading along with risk management guidelines.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. BUY & SELL SIGNAL EXAMPLES SHOWCASE
+       ========================================================= -->
+  <section id="signals" class="py-16 sm:py-24 bg-bgSecondary border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-bull">Crystal Clear Execution</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">BUY & SELL Signal Scenarios</h2>
+        <p class="text-gray-400">Visual clarity on every candle—green trend regime for long setups, red trend regime for short setups.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- BUY Signal Card -->
+        <div class="bg-bgPrimary border border-bull/30 rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-md bg-bull text-black font-mono text-xs font-extrabold">BULLISH REVERSAL • BUY</span>
+            <span class="font-mono text-xs text-gray-400">NIFTY 50 • 5 MIN</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Momentum Breakout Confirmation</h3>
+          <p class="text-sm text-gray-400 mb-6">
+            Price closes decisively above the upper volatility band with expanding volume. Trend band flips from Red to Green and prints a <strong class="text-bull">BUY</strong> label.
+          </p>
+          <div class="bg-[#0B0E14] rounded-xl p-4 border border-white/10">
+            <svg viewBox="0 0 400 150" class="w-full h-36">
+              <path d="M 15 40 L 90 55 L 155 70" stroke="#FF4545" stroke-width="2.5" fill="none"/>
+              <path d="M 165 118 L 245 95 L 325 65 L 385 40" stroke="#00D084" stroke-width="3" fill="none"/>
+              <rect x="40" y="55" width="10" height="22" fill="#FF4545"/>
+              <rect x="85" y="68" width="10" height="25" fill="#FF4545"/>
+              <rect x="130" y="82" width="10" height="18" fill="#FF4545"/>
+              <rect x="165" y="75" width="10" height="26" fill="#00D084"/>
+              <rect x="210" y="58" width="10" height="24" fill="#00D084"/>
+              <rect x="255" y="42" width="10" height="22" fill="#00D084"/>
+              <rect x="300" y="28" width="10" height="20" fill="#00D084"/>
+              <rect x="345" y="16" width="10" height="18" fill="#00D084"/>
+              <rect x="150" y="122" width="42" height="18" rx="4" fill="#00D084"/>
+              <text x="171" y="134" text-anchor="middle" fill="#080A0E" font-family="JetBrains Mono" font-size="10" font-weight="bold">BUY</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- SELL Signal Card -->
+        <div class="bg-bgPrimary border border-bear/30 rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-md bg-bear text-white font-mono text-xs font-extrabold">BEARISH BREAKDOWN • SELL</span>
+            <span class="font-mono text-xs text-gray-400">CRUDEOIL • 15 MIN</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Trend Exhaustion & Breakdown</h3>
+          <p class="text-sm text-gray-400 mb-6">
+            Uptrend support breaks cleanly with bearish momentum confirmation. Trend band flips from Green to Red and prints a <strong class="text-bear">SELL</strong> label.
+          </p>
+          <div class="bg-[#0B0E14] rounded-xl p-4 border border-white/10">
+            <svg viewBox="0 0 400 150" class="w-full h-36">
+              <path d="M 15 115 L 85 98 L 150 82" stroke="#00D084" stroke-width="2.5" fill="none"/>
+              <path d="M 165 32 L 245 55 L 325 85 L 385 112" stroke="#FF4545" stroke-width="3" fill="none"/>
+              <rect x="40" y="85" width="10" height="20" fill="#00D084"/>
+              <rect x="85" y="70" width="10" height="22" fill="#00D084"/>
+              <rect x="130" y="58" width="10" height="18" fill="#00D084"/>
+              <rect x="165" y="55" width="10" height="26" fill="#FF4545"/>
+              <rect x="210" y="72" width="10" height="24" fill="#FF4545"/>
+              <rect x="255" y="88" width="10" height="22" fill="#FF4545"/>
+              <rect x="300" y="102" width="10" height="22" fill="#FF4545"/>
+              <rect x="345" y="116" width="10" height="20" fill="#FF4545"/>
+              <rect x="148" y="8" width="46" height="18" rx="4" fill="#FF4545"/>
+              <text x="171" y="20" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10" font-weight="bold">SELL</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. ANNUAL PRICING + OFFICIAL RAZORPAY PAYMENT SECTION
+       ========================================================= -->
+  <section id="pricing" class="py-16 sm:py-24 bg-bgPrimary border-b border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-bull">Simple, Transparent Membership</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">One Complete Annual Plan</h2>
+        <p class="text-gray-400">Full unrestricted access to RG Traders Supertrend for 365 days. Enter your TradingView ID during Razorpay checkout.</p>
+      </div>
+
+      <!-- Featured Single Pricing Card -->
+      <div class="max-w-lg mx-auto bg-gradient-to-b from-bgSecondary to-[#0B0E14] border-2 border-bull/60 rounded-3xl p-8 sm:p-10 shadow-[0_0_50px_rgba(0,208,132,0.15)] relative">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-bull text-black font-mono text-xs font-extrabold px-4 py-1 rounded-full tracking-wider uppercase">
+          Annual Subscription • 1 Full Year
+        </div>
+
+        <div class="text-center border-b border-white/10 pb-6 mb-6">
+          <h3 class="text-2xl font-bold text-white mb-2">RG Traders Supertrend Pro</h3>
+          <p class="text-sm text-gray-400 mb-5">Invite-Only TradingView Indicator Access</p>
+          <div class="flex items-baseline justify-center gap-2">
+            <span class="text-5xl sm:text-6xl font-black text-white">₹2,499</span>
+            <span class="text-gray-400 font-mono text-sm">/ 1 Year</span>
+          </div>
+          <p class="text-xs text-bull font-mono mt-2">Equivalent to just ₹208/month • Billed once for 365 days</p>
+        </div>
+
+        <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+          <li class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-bull shrink-0"></i>
+            <span><strong>365 Days Full Access</strong> on your TradingView ID</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-bull shrink-0"></i>
+            <span>Works on <strong>Free & Paid TradingView</strong> accounts</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-bull shrink-0"></i>
+            <span>Non-Repainting <strong>BUY / SELL Signals</strong> & Trailing Stop Band</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-bull shrink-0"></i>
+            <span>All Markets: <strong>NSE, BankNifty, MCX, Crypto & Forex</strong></span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-bull shrink-0"></i>
+            <span>All future indicator upgrades included free during active year</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i data-lucide="clock" class="w-5 h-5 text-bull shrink-0"></i>
+            <span>Invite-only script activation within <strong>24 hours</strong> of payment</span>
+          </li>
+        </ul>
+
+        <!-- Official Razorpay Payment Section -->
+        <div id="complete-payment" class="bg-[#080A0E] border border-white/15 rounded-2xl p-6 text-center space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bull/10 border border-bull/30 text-[11px] font-mono text-bull">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>256-BIT ENCRYPTED CHECKOUT</span>
+          </div>
+          <h4 class="text-xl font-extrabold text-white">Complete Your Payment</h4>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Customers can securely pay using Razorpay via UPI, Credit/Debit Cards, NetBanking, or Wallets. Enter your details & TradingView ID in the Razorpay checkout popup to activate your 1-Year subscription.
+          </p>
+
+          <!-- Exact Official Razorpay Payment Button Embed Code -->
+          <div class="pt-3 pb-1 flex justify-center items-center razorpay-embed-wrapper">
+            <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U1yPFHmj4QaFPk" async></script></form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. TRADER FEEDBACK (Transparent Placeholders)
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-bgSecondary border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Community Experience</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">What Early Beta Users Say</h2>
+        <p class="text-xs text-gray-500 font-mono">Note: Placeholder cards below will be updated with verified subscriber reviews.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-bgPrimary border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-bull bg-bull/10 px-2.5 py-1 rounded">VERIFIED BETA USER</span>
+            <span class="text-xs text-gray-500 font-mono">NSE NIFTY</span>
+          </div>
+          <p class="text-sm text-gray-300 italic">
+            "The sideways chop filter saved me from taking unnecessary trades during afternoon consolidation. The trend bands are super clean on the 5-minute chart."
+          </p>
+          <div class="pt-2 border-t border-white/5 text-xs text-gray-400">
+            <strong class="text-white block">Trader Review Placeholder #1</strong>
+            <span>Intraday Index Trader • Mumbai</span>
+          </div>
+        </div>
+
+        <div class="bg-bgPrimary border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-bull bg-bull/10 px-2.5 py-1 rounded">VERIFIED BETA USER</span>
+            <span class="text-xs text-gray-500 font-mono">MCX CRUDE</span>
+          </div>
+          <p class="text-sm text-gray-300 italic">
+            "Having a clear trailing stop-loss line helps me stay disciplined with my risk management instead of closing winning trades too early."
+          </p>
+          <div class="pt-2 border-t border-white/5 text-xs text-gray-400">
+            <strong class="text-white block">Trader Review Placeholder #2</strong>
+            <span>Commodity Trader • Ahmedabad</span>
+          </div>
+        </div>
+
+        <div class="bg-bgPrimary border border-white/10 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-bull bg-bull/10 px-2.5 py-1 rounded">VERIFIED BETA USER</span>
+            <span class="text-xs text-gray-500 font-mono">CRYPTO / FOREX</span>
+          </div>
+          <p class="text-sm text-gray-300 italic">
+            "Works smoothly on my free TradingView account without lagging. Setup took less than 2 minutes once invite-only access was enabled."
+          </p>
+          <div class="pt-2 border-t border-white/5 text-xs text-gray-400">
+            <strong class="text-white block">Trader Review Placeholder #3</strong>
+            <span>Swing Trader • Bengaluru</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. FAQ SECTION
+       ========================================================= -->
+  <section id="faq" class="py-16 sm:py-24 bg-bgPrimary border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-bull">Got Questions?</span>
+        <h2 class="text-3xl font-extrabold mt-2">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-bgSecondary border border-white/10 rounded-xl p-5 cursor-pointer" open>
+          <summary class="flex items-center justify-between font-bold text-white list-none">
+            <span>How soon will I get access after completing payment?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-bull transition group-open:rotate-180"></i>
+          </summary>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            Once your Razorpay payment and TradingView ID details are verified, our team enables invite-only access directly on your TradingView username within <strong>24 hours</strong>. You will find the script under "Invite-Only Scripts" inside your TradingView Indicators tab.
+          </p>
+        </details>
+
+        <details class="group bg-bgSecondary border border-white/10 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-white list-none">
+            <span>Do I need a paid TradingView Pro/Premium plan to use this?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-bull transition group-open:rotate-180"></i>
+          </summary>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            No. RG Traders Supertrend works 100% on a completely <strong>free TradingView Basic account</strong>. You only need a valid TradingView username.
+          </p>
+        </details>
+
+        <details class="group bg-bgSecondary border border-white/10 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-white list-none">
+            <span>What is the subscription duration and price?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-bull transition group-open:rotate-180"></i>
+          </summary>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            The current plan is <strong>₹2,499 for 1 Full Year (365 days)</strong> of uninterrupted access, including all future indicator updates during your active period.
+          </p>
+        </details>
+
+        <details class="group bg-bgSecondary border border-white/10 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-bold text-white list-none">
+            <span>Does RG Traders guarantee profits or 100% accuracy?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-bull transition group-open:rotate-180"></i>
+          </summary>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            No. No trading indicator or system can guarantee profits in financial markets. RG Traders Supertrend is a technical decision-support tool designed to help you identify trend direction and manage stop-losses systematically. Always follow strict position sizing and risk management.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. RISK DISCLAIMER & FOOTER
+       ========================================================= -->
+  <footer class="bg-[#05070A] pt-14 pb-10 text-sm text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Risk Disclosure Box -->
+      <div class="bg-bgSecondary/80 border border-bear/25 rounded-2xl p-5 sm:p-6 mb-12">
+        <div class="flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-6 h-6 text-bear shrink-0 mt-0.5"></i>
+          <div class="space-y-2 text-xs leading-relaxed text-gray-400">
+            <strong class="text-white uppercase tracking-wider block">Important Risk Disclaimer & SEBI Notice</strong>
+            <p>
+              Trading in equities, futures, options, commodities, currencies, and cryptocurrencies involves substantial financial risk and is not suitable for every investor. <strong>RG Traders</strong> is a software and technical indicator provider—we are <strong>not</strong> a SEBI-registered investment advisor or portfolio manager. All signals, charts, and examples shown on this website are strictly for educational and informational purposes only and do not constitute buy/sell investment advice. Past performance is not indicative of future results.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="text-lg font-extrabold text-white">RG <span class="text-bull">TRADERS</span></span>
+          <p class="text-xs text-gray-400 mt-2 leading-relaxed max-w-xs">
+            Premium algorithmic TradingView indicators engineered for disciplined trend-following across Indian and global markets.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 text-xs uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#video-demo" class="hover:text-bull transition">Introduction Video</a></li>
+            <li><a href="#features" class="hover:text-bull transition">Indicator Features</a></li>
+            <li><a href="#complete-payment" class="hover:text-bull transition">Complete Your Payment (₹2,499)</a></li>
+            <li><a href="#faq" class="hover:text-bull transition">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 text-xs uppercase tracking-wider">Legal & Support</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="openLegalModal('privacy')" class="hover:text-bull transition cursor-pointer">Privacy Policy</button></li>
+            <li><button onclick="openLegalModal('terms')" class="hover:text-bull transition cursor-pointer">Terms & Conditions</button></li>
+            <li><button onclick="openLegalModal('refund')" class="hover:text-bull transition cursor-pointer">Refund & Cancellation Policy</button></li>
+            <li class="pt-1 text-gray-300 font-mono">Support: rgtradersfxofficial@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 RG Traders. All Rights Reserved.</p>
+        <p>TradingView® is a registered trademark of TradingView, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       11. LEGAL POLICIES MODAL
+       ========================================================= -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-bgSecondary border border-white/15 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-[#0B0E14] px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <h3 id="legal-modal-title" class="text-lg font-bold text-white">Legal Policy</h3>
+        <button onclick="closeLegalModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto text-sm text-gray-300 space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       12. INTERACTIVE JAVASCRIPT
+       ========================================================= -->
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Configure Video Player
+    const videoPlayer = document.getElementById('promo-video-player');
+    const videoOverlay = document.getElementById('video-placeholder-overlay');
+    const displayVideoPath = document.getElementById('display-video-path');
+    
+    if (displayVideoPath) {
+      displayVideoPath.textContent = SITE_CONFIG.videoFilePath;
+    }
+    if (SITE_CONFIG.videoPosterPath) {
+      videoPlayer.setAttribute('poster', SITE_CONFIG.videoPosterPath);
+    }
+    const sourceEl = document.createElement('source');
+    sourceEl.src = SITE_CONFIG.videoFilePath;
+    sourceEl.type = 'video/mp4';
+    videoPlayer.appendChild(sourceEl);
+
+    videoPlayer.addEventListener('loadeddata', () => {
+      videoOverlay.classList.add('hidden');
+    });
+
+    // Legal Policies Content & Controls
+    const legalContent = {
+      privacy: {
+        title: "Privacy Policy — RG Traders",
+        body: `
+          <p><strong>1. Information We Collect:</strong> During checkout on Razorpay, we collect your Full Name, Mobile Number, Email Address, and TradingView Username solely for account provisioning and customer support.</p>
+          <p><strong>2. Data Usage & Security:</strong> Your information is never sold, rented, or shared with third-party marketers. Your TradingView username is used exclusively to authorize invite-only script permissions on TradingView.</p>
+          <p><strong>3. Contact:</strong> For data updates or deletion requests, email <strong>rgtradersfxofficial@gmail.com</strong>.</p>
+        `
+      },
+      terms: {
+        title: "Terms & Conditions — RG Traders",
+        body: `
+          <p><strong>1. Subscription License:</strong> Each subscription (₹2,499 for 1 Year / 365 days) grants a single, non-transferable invite-only license linked to one TradingView username.</p>
+          <p><strong>2. Activation Timeline:</strong> Access is activated within 24 hours after payment verification.</p>
+          <p><strong>3. Prohibited Use:</strong> Reverse-engineering, reselling signals, or sharing account credentials will result in immediate termination without refund.</p>
+        `
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        body: `
+          <p><strong>1. Digital Invite-Only Software:</strong> Because RG Traders Supertrend is a proprietary digital indicator provisioned directly to your TradingView ID, refunds are generally not issued once invite-only access has been granted.</p>
+          <p><strong>2. Non-Delivery Guarantee:</strong> If we are unable to activate access on a valid TradingView username within 48 hours of verified payment, a 100% full refund will be processed.</p>
+        `
+      }
+    };
+
+    const legalModal = document.getElementById('legal-modal');
+    function openLegalModal(type) {
+      document.getElementById('legal-modal-title').textContent = legalContent[type].title;
+      document.getElementById('legal-modal-body').innerHTML = legalContent[type].body;
+      legalModal.classList.remove('hidden');
+      legalModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLegalModal() {
+      legalModal.classList.add('hidden');
+      legalModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    legalModal.addEventListener('click', (e) => {
+      if (e.target === legalModal) closeLegalModal();
+    });
+
+    // =========================================================
+    // LIVE ANIMATED TRADING CHART ENGINE (Hero Section)
+    // =========================================================
+    const candlesData = [
+      { x: 30,  y: 72,  h: 22, bull: false },
+      { x: 65,  y: 86,  h: 26, bull: false },
+      { x: 100, y: 104, h: 24, bull: false },
+      { x: 135, y: 120, h: 28, bull: false },
+      { x: 170, y: 140, h: 22, bull: false },
+      { x: 205, y: 132, h: 24, bull: true  },
+      { x: 240, y: 116, h: 28, bull: true  },
+      { x: 275, y: 102, h: 22, bull: true  },
+      { x: 310, y: 88,  h: 26, bull: true  },
+      { x: 345, y: 76,  h: 24, bull: true  },
+      { x: 380, y: 64,  h: 26, bull: true  },
+      { x: 415, y: 55,  h: 22, bull: true  },
+      { x: 450, y: 46,  h: 24, bull: true  },
+      { x: 485, y: 38,  h: 22, bull: true  }
+    ];
+
+    const candleGroup = document.getElementById('candlesticks-group');
+    candlesData.forEach((c, idx) => {
+      const color = c.bull ? '#00D084' : '#FF4545';
+      const wick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      wick.setAttribute('x1', c.x + 6);
+      wick.setAttribute('y1', c.y - 8);
+      wick.setAttribute('x2', c.x + 6);
+      wick.setAttribute('y2', c.y + c.h + 8);
+      wick.setAttribute('stroke', color);
+      wick.setAttribute('stroke-width', '1.8');
+      wick.style.animationDelay = `${idx * 0.08}s`;
+      wick.classList.add('candle-bar');
+
+      const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      body.setAttribute('x', c.x);
+      body.setAttribute('y', c.y);
+      body.setAttribute('width', '12');
+      body.setAttribute('height', c.h);
+      body.setAttribute('rx', '2');
+      body.setAttribute('fill', color);
+      body.style.animationDelay = `${idx * 0.08}s`;
+      body.classList.add('candle-bar');
+
+      candleGroup.appendChild(wick);
+      candleGroup.appendChild(body);
+    });
+
+    // Live Simulated Price Tick Pulse on Hero Chart
+    const priceReadout = document.getElementById('live-price-readout');
+    let basePrice = 53190.40;
+    setInterval(() => {
+      const delta = (Math.random() - 0.42) * 14;
+      basePrice = +(basePrice + delta).toFixed(2);
+      const pct = (((basePrice - 52600) / 52600) * 100).toFixed(2);
+      priceReadout.textContent = `${basePrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })} (+${pct}%)`;
+    }, 2200);
+  </script>
+</body>
+</html>
