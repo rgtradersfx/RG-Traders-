@@ -101,27 +101,23 @@
     }
   </style>
 
-
-  
   <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2648431212339658');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2648431212339658&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
-  
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2648431212339658');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2648431212339658&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
   
 <body class="bg-bgPrimary text-white antialiased selection:bg-bull selection:text-black">
@@ -135,8 +131,7 @@ src="https://www.facebook.com/tr?id=2648431212339658&ev=PageView&noscript=1"
       productName: "RG Traders Supertrend",
       planPrice: "₹2,499",
       planDuration: "1 Year (365 Days)",
-      videoFilePath: "assets/videos/rg-traders-supertrend-intro.mp4",
-      videoPosterPath: "",
+      videoFilePath: "website videos (1).mp4",
       supportEmail: "rgtradersfxofficial@gmail.com"
     };
   </script>
@@ -258,7 +253,7 @@ src="https://www.facebook.com/tr?id=2648431212339658&ev=PageView&noscript=1"
             </a>
             <a href="#video-demo" class="w-full sm:w-auto bg-bgSecondary hover:bg-white/10 border border-white/15 text-white font-semibold text-base px-7 py-4 rounded-xl transition flex items-center justify-center gap-2">
               <i data-lucide="play-circle" class="w-5 h-5 text-bull"></i>
-              <span>Watch 4-Min Demo</span>
+              <span>Watch Demo Video</span>
             </a>
           </div>
 
@@ -357,47 +352,36 @@ src="https://www.facebook.com/tr?id=2648431212339658&ev=PageView&noscript=1"
   </section>
 
   <!-- =========================================================
-       4. CONFIGURABLE INTRODUCTION VIDEO SECTION
+       4. DIRECT VIDEO PLAYER WITH FULL CONTROLS
        ========================================================= -->
   <section id="video-demo" class="py-16 sm:py-24 bg-bgSecondary border-b border-white/10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
-        <span class="text-xs font-mono uppercase tracking-widest text-bull bg-bull/10 px-3 py-1 rounded-full">Product Walkthrough • Hindi + English (3–5 Mins)</span>
+        <span class="text-xs font-mono uppercase tracking-widest text-bull bg-bull/10 px-3 py-1 rounded-full">Product Walkthrough • Hindi + English</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">See RG Traders Supertrend in Live Market Action</h2>
         <p class="text-gray-400 text-sm sm:text-base">
           Watch how our adaptive Supertrend filters sideways consolidation and catches high-momentum trend reversals cleanly on TradingView.
         </p>
       </div>
 
-      <!-- Responsive HTML5 Video Player Container -->
-      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-bgPrimary shadow-2xl">
-        <div class="aspect-video w-full bg-[#06080B] relative flex items-center justify-center">
+      <!-- Direct HTML5 Video Player Container with Controls -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-bgPrimary shadow-[0_0_40px_rgba(0,208,132,0.12)]">
+        <div class="aspect-video w-full bg-black flex items-center justify-center">
           <video 
             id="promo-video-player"
-            class="w-full h-full object-contain"
+            src="website%20videos%20(1).mp4"
+            class="w-full h-full object-contain bg-black"
             controls
+            controlsList="nodownload"
             playsinline
             preload="metadata">
+            Your browser does not support the HTML5 video player.
           </video>
-
-          <!-- Clean Placeholder Overlay shown until MP4 video file is uploaded -->
-          <div id="video-placeholder-overlay" class="absolute inset-0 bg-gradient-to-br from-[#0B0F17] via-[#080A0E] to-[#111827] flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-bull/15 border border-bull/40 flex items-center justify-center mb-4 animate-pulse">
-              <i data-lucide="play" class="w-8 h-8 text-bull fill-bull ml-1"></i>
-            </div>
-            <h3 class="text-lg sm:text-2xl font-bold text-white mb-2">Official Indicator Walkthrough Video (3–5 Mins)</h3>
-            <p class="text-xs sm:text-sm text-gray-400 max-w-md mb-4">
-              Language: <span class="text-white font-medium">Hindi + English</span> • Format: <span class="text-white font-mono">MP4 HD</span>
-            </p>
-            <div class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-gray-300">
-              Video Asset Path: <span id="display-video-path" class="text-bull">assets/videos/rg-traders-supertrend-intro.mp4</span>
-            </div>
-          </div>
         </div>
       </div>
 
       <div class="mt-8 text-center">
-        <a href="#complete-payment" class="bg-bull hover:bg-[#00b874] text-black font-bold px-8 py-3.5 rounded-xl transition inline-flex items-center gap-2">
+        <a href="#complete-payment" class="bg-bull hover:bg-[#00b874] text-black font-bold px-8 py-3.5 rounded-xl transition inline-flex items-center gap-2 shadow-[0_0_20px_rgba(0,208,132,0.25)]">
           <span>Get Instant Access — ₹2,499 / Year</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -819,26 +803,6 @@ src="https://www.facebook.com/tr?id=2648431212339658&ev=PageView&noscript=1"
     });
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // Configure Video Player
-    const videoPlayer = document.getElementById('promo-video-player');
-    const videoOverlay = document.getElementById('video-placeholder-overlay');
-    const displayVideoPath = document.getElementById('display-video-path');
-    
-    if (displayVideoPath) {
-      displayVideoPath.textContent = SITE_CONFIG.videoFilePath;
-    }
-    if (SITE_CONFIG.videoPosterPath) {
-      videoPlayer.setAttribute('poster', SITE_CONFIG.videoPosterPath);
-    }
-    const sourceEl = document.createElement('source');
-    sourceEl.src = SITE_CONFIG.videoFilePath;
-    sourceEl.type = 'video/mp4';
-    videoPlayer.appendChild(sourceEl);
-
-    videoPlayer.addEventListener('loadeddata', () => {
-      videoOverlay.classList.add('hidden');
     });
 
     // Legal Policies Content & Controls
